@@ -1,0 +1,85 @@
+services:
+  # 1. BROKER DE MENSAJERÍA
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: wcs-rabbitmq
+    ports:
+      - "5672:5672"   # Puerto de red
+      - "15672:15672" # Interfaz Web
+    healthcheck:
+      test: rabbitmq-diagnostics -q ping
+      interval: 5s
+      timeout: 10s
+      retries: 3
+
+  # 2. BASE DE DATOS
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: wcs-sqlserver
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=WcsSuperSecret!2026
+    ports:
+      # FIX: Cambiado el puerto expuesto de tu máquina al 14333 para esquivar el LocalDB nativo
+      - "14333:1433"
+    healthcheck:
+      # FIX: Ruta actualizada a mssql-tools18 y flag -C añadido
+      test: ["CMD", "/opt/mssql-tools18/bin/sqlcmd", "-U", "sa", "-P", "WcsSuperSecret!2026", "-C", "-Q", "SELECT 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 3. EL CEREBRO
+  routing-engine:
+    build: 
+      context: .
+      dockerfile: WcsCore.RoutingEngine/Dockerfile
+    container_name: wcs-routing-engine
+    environment:
+      - RabbitMQ__Host=rabbitmq
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  # 4. LA PLANTA VIRTUAL
+  plc-emulator:
+    build: 
+      context: .
+      dockerfile: WcsCore.PlcEmulator/Dockerfile
+    container_name: wcs-plc-emulator
+    environment:
+      - RabbitMQ__Host=rabbitmq
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+
+  # 5. EL AUDITOR
+  telemetry-worker:
+    build: 
+      context: .
+      dockerfile: WcsCore.TelemetryWorker/Dockerfile
+    container_name: wcs-telemetry-worker
+    environment:
+      - RabbitMQ__Host=rabbitmq
+      # Inyección de la conexión a la BBDD de Docker
+      - ConnectionStrings__TelemetryDb=Server=sqlserver;Database=WcsTelemetryDb;User Id=sa;Password=WcsSuperSecret!2026;TrustServerCertificate=True;
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      sqlserver:
+        condition: service_healthy
+
+  # 6. LA PUERTA DE ENTRADA (API)
+  client-gateway:
+    build: 
+      context: .
+      dockerfile: WcsCore.ClientGateway/Dockerfile
+    container_name: wcs-client-gateway
+    environment:
+      - RabbitMQ__Host=rabbitmq
+      - ASPNETCORE_ENVIRONMENT=Development
+    ports:
+      - "5000:8080" # Mapeamos el puerto interno de la API al 5000 de tu PC
+    depends_on:
+      rabbitmq:
+        condition: service_healthy

@@ -1,0 +1,6 @@
+@WcsCore.ClientGateway_HostAddress = http://localhost:5002
+
+GET {{WcsCore.ClientGateway_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

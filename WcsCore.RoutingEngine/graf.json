@@ -1,0 +1,146 @@
+[
+  {
+    "ScannerId": "ET01ID01",
+    "BelongsToIdSector": "SEC-01",
+    "Edges": [
+      {
+        "SegmentId": "ZN01ID01",
+        "TargetScannerId": "BT01ID01",
+        "Cost": 10,
+        "IsDefault": true
+      }
+    ]
+  },
+  {
+    "ScannerId": "ET01ID02",
+    "BelongsToIdSector": "SEC-01",
+    "Edges": [
+      {
+        "SegmentId": "ZN01ID02",
+        "TargetScannerId": "BT01ID01",
+        "Cost": 10,
+        "IsDefault": true
+      }
+    ]
+  },
+  {
+    "ScannerId": "BT01ID01",
+    "BelongsToIdSector": "SEC-01",
+    "Edges": [
+      {
+        "SegmentId": "ZN01ID03",
+        "TargetScannerId": "BT01ID02",
+        "Cost": 10,
+        "IsDefault": true
+      },
+      {
+        "SegmentId": "ZN01ID04",
+        "TargetScannerId": "BT01ID04",
+        "Cost": 10,
+        "IsDefault": false
+      }
+    ]
+  },
+  {
+    "ScannerId": "BT01ID02",
+    "BelongsToIdSector": "SEC-02",
+    "Edges": [
+      {
+        "SegmentId": "PZ01ID01",
+        "TargetScannerId": "ST01ID01",
+        "Cost": 10,
+        "IsDefault": false
+      },
+      {
+        "SegmentId": "ZN01ID05",
+        "TargetScannerId": "BT01ID03",
+        "Cost": 10,
+        "IsDefault": true
+      }
+    ]
+  },
+  {
+    "ScannerId": "BT01ID03",
+    "BelongsToIdSector": "SEC-02",
+    "Edges": [
+      {
+        "SegmentId": "PZ01ID02",
+        "TargetScannerId": "ST01ID02",
+        "Cost": 10,
+        "IsDefault": false
+      },
+      {
+        "SegmentId": "BTRJNZ01",
+        "TargetScannerId": "ST01ID03",
+        "Cost": 10,
+        "IsDefault": true
+      }
+    ]
+  },
+  {
+    "ScannerId": "BT01ID04",
+    "BelongsToIdSector": "SEC-03",
+    "Edges": [
+      {
+        "SegmentId": "PZ02ID01",
+        "TargetScannerId": "ST02ID01",
+        "Cost": 10,
+        "IsDefault": false
+      },
+      {
+        "SegmentId": "ZN01ID06",
+        "TargetScannerId": "BT01ID05",
+        "Cost": 10,
+        "IsDefault": true
+      }
+    ]
+  },
+  {
+    "ScannerId": "BT01ID05",
+    "BelongsToIdSector": "SEC-03",
+    "Edges": [
+      {
+        "SegmentId": "PZ02ID02",
+        "TargetScannerId": "ST02ID02",
+        "Cost": 10,
+        "IsDefault": false
+      },
+      {
+        "SegmentId": "BTRJNZ02",
+        "TargetScannerId": "ST02ID03",
+        "Cost": 10,
+        "IsDefault": true
+      }
+    ]
+  },
+  {
+    "ScannerId": "ST01ID01",
+    "BelongsToIdSector": "SEC-02",
+    "Edges": []
+  },
+  {
+    "ScannerId": "ST01ID02",
+    "BelongsToIdSector": "SEC-02",
+    "Edges": []
+  },
+  {
+    "ScannerId": "ST01ID03",
+    "BelongsToIdSector": "SEC-02",
+    "Edges": []
+  },
+  {
+    "ScannerId": "ST02ID01",
+    "BelongsToIdSector": "SEC-03",
+    "Edges": []
+  },
+  {
+    "ScannerId": "ST02ID02",
+    "BelongsToIdSector": "SEC-03",
+    "Edges": []
+  },
+  {
+    "ScannerId": "ST02ID03",
+    "BelongsToIdSector": "SEC-03",
+    "Edges": []
+  }
+]
